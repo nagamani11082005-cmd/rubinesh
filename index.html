@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Repair Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            background: #f5f5f5;
+        }
+
+        h1,
+        h2 {
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ccc;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: left;
+        }
+
+        input,
+        button {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>⚡ Electronic Repair Management</h1>
+
+        <h2>Add Repair</h2>
+        <form id="repairForm">
+            <input type="text" id="name" placeholder="Customer Name" required>
+            <input type="tel" id="phone" placeholder="Phone Number" required>
+            <input type="text" id="device" placeholder="Device (e.g., Phone)" required>
+            <input type="text" id="problem" placeholder="Problem Description" required>
+            <input type="number" id="cost" placeholder="Cost" required>
+            <button type="submit">Add Repair</button>
+        </form>
+
+        <h2>Repair List</h2>
+        <table id="repairTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Device</th>
+                    <th>Problem</th>
+                    <th>Cost</th>
+                    <th>Status</th>
+                    <th>Modify</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Repair items will go here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const form = document.getElementById('repairForm');
+        const tableBody = document.getElementById('repairTable').querySelector('tbody');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const device = document.getElementById('device').value;
+            const problem = document.getElementById('problem').value;
+            const cost = document.getElementById('cost').value;
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+            <td>${name}</td>
+            <td>${phone}</td>
+            <td>${device}</td>
+            <td>${problem}</td>
+            <td>${cost}</td>
+            <td>Pending</td>
+            <td><button onclick="removeRow(this)">Delete</button></td>
+        `;
+            tableBody.appendChild(row);
+            form.reset();
+        });
+
+        function removeRow(btn) {
+            btn.closest('tr').remove();
+        }
+    </script>
+
+</body>
+
+</html>
